@@ -42,4 +42,7 @@ export const logoutUser    = ()     => {
   return API.post('/logout').then(r => r.data);
 }
 export const pingAuth      = ()     => API.get('/ping').then(r => r.data)
-export const googleAuthURL = ()     => `http://localhost:5000/api/auth/google`
+export const googleAuthURL = () => {
+  const backendUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+  return `${backendUrl}/api/auth/google`
+}
