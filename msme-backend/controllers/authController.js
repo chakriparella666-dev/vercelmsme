@@ -56,7 +56,7 @@ exports.login = async (req, res) => {
 }
 
 exports.googleCallback = (req, res) => {
-  const token = signToken(req.user)
+  const token = signToken(req.user._id)
   // Set the secure auth token
   res.cookie('token', token, { httpOnly: true, secure: false, sameSite: 'lax', maxAge: 7*24*60*60*1000 })
   // Set a readable name cookie for instant UI rendering

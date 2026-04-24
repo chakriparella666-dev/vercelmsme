@@ -18,11 +18,16 @@ router.put('/update-profile', verifyToken, (req, res, next) => {
 router.post('/logout', logout)
 router.post('/forgot-password', forgotPassword)
 router.post('/reset-password/:token', resetPassword)
-router.get('/google', passport.authenticate('google', { scope: ['profile', 'email'], session: false }));
+router.get('/google', passport.authenticate('google', { 
+  scope: ['profile', 'email'], 
+  session: false,
+  callbackURL: process.env.GOOGLE_CALLBACK_URL || 'http://localhost:5000/api/auth/google/callback'
+}));
 
 router.get('/google/callback',
   passport.authenticate('google', {
     session: false,
+    callbackURL: process.env.GOOGLE_CALLBACK_URL || 'http://localhost:5000/api/auth/google/callback',
     failureRedirect: `${process.env.CLIENT_URL}/login?error=google_failed`
   }),
   googleCallback

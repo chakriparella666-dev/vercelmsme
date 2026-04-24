@@ -1,7 +1,8 @@
 const passport      = require('passport')
 const GoogleStrategy = require('passport-google-oauth20').Strategy
 const User          = require('../models/User')
-require('dotenv').config()
+const path = require('path')
+require('dotenv').config({ path: path.join(__dirname, '../.env') })
 
 // Sanitize environment variables to remove any accidental whitespace/newlines
 const GOOGLE_CLIENT_ID     = process.env.GOOGLE_CLIENT_ID?.trim();

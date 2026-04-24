@@ -1,4 +1,5 @@
-require('dotenv').config()
+const path = require('path')
+require('dotenv').config({ path: path.join(__dirname, '.env') })
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0'  // Fix SSL on Windows + Node 22
 
 const express = require('express')
